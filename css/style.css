@@ -260,6 +260,11 @@
     text-transform: uppercase;
 }
 
+.cat-image {
+    height: 220px;
+    object-fit: cover;
+}
+
 @media (max-width: 575.98px) {
     .footer-form {
         align-items: stretch;
