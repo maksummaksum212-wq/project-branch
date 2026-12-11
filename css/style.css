@@ -193,6 +193,73 @@
     border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.slider-section {
+    background: #f4f7fc;
+}
+
+.slider-slide {
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+    padding: 4rem;
+    position: relative;
+    isolation: isolate;
+}
+
+.slider-slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 80% 30%, rgba(255, 255, 255, 0.22), transparent 14rem),
+        linear-gradient(90deg, rgba(5, 12, 30, 0.74) 0%, rgba(5, 12, 30, 0.18) 72%);
+}
+
+.slider-slide-one {
+    background:
+        linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+}
+
+.slider-slide-two {
+    background:
+        linear-gradient(135deg, #0f766e 0%, #0891b2 100%);
+}
+
+.slider-slide-three {
+    background:
+        linear-gradient(135deg, #c2410c 0%, #db2777 100%);
+}
+
+.slider-slide-one::after,
+.slider-slide-two::after,
+.slider-slide-three::after {
+    content: "";
+    position: absolute;
+    right: 6%;
+    top: 50%;
+    width: 230px;
+    height: 230px;
+    z-index: -1;
+    border: 28px solid rgba(255, 255, 255, 0.12);
+    border-radius: 32%;
+    transform: translateY(-50%) rotate(18deg);
+}
+
+.slider-content {
+    max-width: 620px;
+}
+
+.slider-kicker {
+    display: inline-block;
+    margin-bottom: 1rem;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
 @media (max-width: 575.98px) {
     .footer-form {
         align-items: stretch;
@@ -201,6 +268,20 @@
 
     .footer-button {
         width: 100%;
+    }
+
+    .slider-slide {
+        min-height: 360px;
+        align-items: flex-end;
+        padding: 2rem 1.25rem;
+    }
+
+    .slider-slide::before {
+        background: linear-gradient(0deg, rgba(5, 12, 30, 0.82), rgba(5, 12, 30, 0.22));
+    }
+
+    .slider-content .lead {
+        font-size: 1rem;
     }
 }
 
@@ -217,5 +298,19 @@
     .hero-card {
         text-align: left;
         transform: none;
+    }
+
+    .slider-slide {
+        min-height: 390px;
+        padding: 3rem;
+    }
+
+    .slider-slide-one::after,
+    .slider-slide-two::after,
+    .slider-slide-three::after {
+        width: 170px;
+        height: 170px;
+        right: -3%;
+        opacity: 0.7;
     }
 }
